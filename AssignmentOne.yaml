@@ -1,0 +1,42 @@
+name: Hello World
+language: Swift
+testingSystem: swift-testing
+description: |
+  Create several hello functions to show you understand the basics.
+questions:
+  - name: Basic Hello World
+    description: Write a function named `questionOne` that returns `Hello, World` as a String.
+    tests: |
+      @Suite
+      struct `Basic Hello World Tests` {
+        @Test
+        func `Returns Hello World`() {
+          let result = questionOne()
+          #expect(result == "Hello, World!", "Expected 'Hello, World!', but got \(result) instead.")
+        }
+      }
+
+  - name: Greetings
+    description: |
+      Write a function named `greet` that takes a name as a parameter, With a hidden parameter label.
+      It should then return a greeting to that name.
+
+      Example: 
+      - input: John
+      - output: Hello, John!
+    tests: |
+      @Suite
+      struct `Greetings Tests` {
+        @Test
+        func `Returns Hello Josh`() {
+          let result = greet("Josh")
+          #expect(result == "Hello, Josh!", "Expected 'Hello, Josh!', but got \(result) instead.")
+        }
+
+        @Test
+        func `Returns Random`() {
+          let random = String(Int.random(in: 1000...5000))
+          let result = greet(random)
+          #expect(result == "Hello, \(random)!", "Expected 'Hello, \(random)!', but got \(result) instead.")
+        }
+      }
